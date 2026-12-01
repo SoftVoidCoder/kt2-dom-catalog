@@ -99,7 +99,7 @@ button:disabled {
   align-items: start;
 }
 
-#add-form .field:last-of-type {
+#add-form .field:has(textarea) {
   grid-column: 1 / -1;
 }
 
