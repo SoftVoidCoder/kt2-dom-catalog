@@ -92,8 +92,25 @@ button:disabled {
   background: #eef3ff;
 }
 
+#add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 16px;
+  align-items: start;
+}
+
+#add-form .field:last-of-type {
+  grid-column: 1 / -1;
+}
+
+#add-submit,
+#add-status {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
 .field {
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .field label {
@@ -107,7 +124,7 @@ button:disabled {
 .field select,
 .field textarea {
   width: 100%;
-  max-width: 420px;
+  max-width: none;
 }
 
 .error {
