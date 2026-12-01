@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товаров</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Каталог товаров</h1>
+
+  <section class="panel">
+    <form id="search-form">
+      <input type="search" id="search" placeholder="Поиск по названию">
+      <select id="category">
+        <option value="">Все</option>
+      </select>
+      <select id="sort">
+        <option value="">Без сортировки</option>
+        <option value="price-asc">Цена ↑</option>
+        <option value="price-desc">Цена ↓</option>
+        <option value="rating-asc">Рейтинг ↑</option>
+        <option value="rating-desc">Рейтинг ↓</option>
+      </select>
+      <label><input type="checkbox" id="only-fav"> Только избранное</label>
+      <button type="button" id="reset">Сбросить фильтры</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Добавить товар</h2>
+    <form id="add-form" novalidate>
+      <div class="field">
+        <label for="add-title">Название</label>
+        <input type="text" id="add-title" name="title">
+        <div class="error" data-error="title"></div>
+      </div>
+      <div class="field">
+        <label for="add-price">Цена</label>
+        <input type="number" id="add-price" name="price" step="0.01">
+        <div class="error" data-error="price"></div>
+      </div>
+      <div class="field">
+        <label for="add-category">Категория</label>
+        <select id="add-category" name="category"></select>
+      </div>
+      <div class="field">
+        <label for="add-description">Описание</label>
+        <textarea id="add-description" name="description" rows="3"></textarea>
+        <div class="error" data-error="description"></div>
+      </div>
+      <button type="submit" id="add-submit">Добавить</button>
+      <div id="add-status"></div>
+    </form>
+  </section>
+
+  <div id="status"></div>
+  <div id="list" class="list"></div>
+  <button type="button" id="load-more">Загрузить ещё</button>
+
+  <div id="modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <button type="button" class="modal-close" id="modal-close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
