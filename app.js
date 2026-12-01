@@ -376,7 +376,7 @@ async function handleAdd(event) {
     state.items = [product, ...state.items];
     renderList();
     els.addForm.reset();
-    els.addStatus.textContent = 'Товар добавлен';
+    els.addStatus.textContent = 'Товар добавлен (ответ сервера 201)';
   } catch (err) {
     els.addStatus.textContent = 'Не удалось добавить товар. ' + err.message;
   } finally {
